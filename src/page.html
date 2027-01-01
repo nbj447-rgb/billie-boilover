@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Billie Boilover</title>
+<meta name="claude:search" content="Billie Boilover, an original side-scrolling pixel-art platform game for phones. You play a tin tea billy who hovers on steam and puffs critters into balloons to bounce on. Eight levels, a walkable outback map, hidden opals and a bowerbird boss, with touch or keyboard controls. Dusky orange, teal and plum colours.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Billie">
+<meta name="format-detection" content="telephone=no">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#1a1730}
+body{position:fixed;inset:0;color:#2a2140;color-scheme:light;font:600 16px/1.4 "Avenir Next","Trebuchet MS",system-ui,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+#safe{position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#game{position:absolute;left:0;top:0;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated;touch-action:none}
+#pad{position:absolute;inset:0;pointer-events:none;touch-action:none}
+#pad.off{visibility:hidden}
+body:not(.touch) #pad{display:none}
+.portrait #pad{inset:auto 0 0;background:radial-gradient(circle at 30% 20%,#fff8 0 1px,#0000 2px) 0 0/37px 41px,radial-gradient(circle at 70% 60%,#fff6 0 1px,#0000 2px) 0 0/53px 47px,#1f7f7c;border-top:6px solid #f7f2e2}
+.k{position:absolute;display:grid;place-items:center;border:3px solid #1a1730;border-radius:20px;background:#f7f2e2;color:#1a1730;box-shadow:0 5px 0 #1a1730}
+.k svg{width:52%;height:52%;fill:currentColor}
+.k.on{transform:translateY(4px);box-shadow:0 1px 0 #1a1730;background:#ffcf4f}
+#bL,#bR{width:76px;height:70px;bottom:calc(18px + env(safe-area-inset-bottom))}
+#bL{left:calc(26px + env(safe-area-inset-left))}#bR{left:calc(112px + env(safe-area-inset-left))}
+#bU,#bD{width:58px;height:50px;left:calc(78px + env(safe-area-inset-left));visibility:hidden}
+#bU{bottom:calc(94px + env(safe-area-inset-bottom))}#bD{bottom:calc(-38px + env(safe-area-inset-bottom))}
+#bJ,#bP{border-radius:50%}
+#bJ{width:92px;height:92px;right:calc(20px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));background:#ff8a4c}
+#bP{width:76px;height:76px;right:calc(126px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));background:#8ff0df}
+body:not(.portrait) .k{opacity:.62}
+body:not(.portrait) .k.on{opacity:.9}
+.portrait #bL,.portrait #bR{bottom:calc(84px + env(safe-area-inset-bottom));width:80px;height:76px}
+.portrait #bL{left:18px}.portrait #bR{left:106px}
+.portrait #bJ{right:16px;bottom:calc(92px + env(safe-area-inset-bottom))}
+.portrait #bP{right:96px;bottom:calc(22px + env(safe-area-inset-bottom))}
+.portrait #bU,.portrait #bD{left:73px}.portrait #bU{bottom:calc(166px + env(safe-area-inset-bottom))}.portrait #bD{bottom:calc(26px + env(safe-area-inset-bottom))}
+[data-s=map] #bU,[data-s=map] #bD{visibility:inherit}
+[data-s=map]:not(.portrait) #bL,[data-s=map]:not(.portrait) #bR{bottom:calc(62px + env(safe-area-inset-bottom))}
+[data-s=map]:not(.portrait) #bU{bottom:calc(136px + env(safe-area-inset-bottom))}[data-s=map]:not(.portrait) #bD{bottom:calc(8px + env(safe-area-inset-bottom))}
+[data-s=map] #bP{visibility:hidden}
+#pauseBtn{position:absolute;right:calc(4px + env(safe-area-inset-right));top:0;width:52px;height:48px;padding:0;border:0;background:none;box-shadow:none;display:grid;place-items:center}
+.portrait #pauseBtn{top:env(safe-area-inset-top)}
+#pauseBtn i{width:30px;height:30px;border-radius:9px;border:3px solid #1a1730;background:#f7f2e2 linear-gradient(90deg,#0000 6px,#1a1730 6px 10px,#0000 10px 14px,#1a1730 14px 18px,#0000 18px) 0 50%/24px 12px no-repeat}
+#title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:96px 20px calc(70px + env(safe-area-inset-bottom));pointer-events:none}
+.portrait #title{justify-content:flex-end;padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+#title>*{pointer-events:auto}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+button{font:inherit;font-weight:700;min-height:46px;padding:8px 18px;border:3px solid #1a1730;border-radius:14px;background:#f7f2e2;color:#1a1730;box-shadow:0 4px 0 #1a1730;touch-action:manipulation;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #1a1730}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.main{background:#ff8a4c;font-size:20px;min-width:180px}
+#tSure{background:#f7f2e2;border:3px solid #1a1730;border-radius:16px;padding:10px 14px;text-align:center}
+#tSure p{margin:0 0 8px}
+.card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,400px);max-height:calc(100% - 16px - env(safe-area-inset-top));overflow:auto;touch-action:pan-y;padding:16px 18px;text-align:center;background:#f7f2e2;border:4px solid #1a1730;border-radius:20px;box-shadow:inset 0 -6px 0 #2fa59b,0 8px 0 #1a173099}
+.card h2{margin:0 0 4px;font-size:24px;line-height:1.1;color:#a8392c;text-wrap:balance}
+.card p{margin:6px 0 10px;font-size:14px;font-weight:500}
+.card .row{margin:8px 0}
+.code{font:700 22px/1.2 ui-monospace,Menlo,monospace;letter-spacing:1px;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+#wRows{display:grid;gap:2px;margin:10px auto;max-width:250px}
+#wRows div{display:flex;justify-content:space-between;border-bottom:2px dotted #b9ae90;padding:3px 0}
+input{font:700 20px ui-monospace,Menlo,monospace;width:210px;text-align:center;text-transform:uppercase;padding:9px;border:3px solid #1a1730;border-radius:12px;background:#fff;color:#1a1730;-webkit-user-select:text;user-select:text;touch-action:manipulation}
+#cMsg{color:#a8392c;min-height:20px}
+@media (max-height:430px) and (orientation:landscape){.card{width:min(80vw,560px);padding:10px 18px}.card h2{font-size:21px}#title{padding:92px 20px 50px}.main{min-width:150px}button{min-height:44px;padding:6px 16px}#pKeys{display:none}}
+</style>
+</head>
+<body>
+<div id="safe"></div>
+<canvas id="game" width="400" height="200" aria-label="Billie Boilover, a platform game"></canvas>
+<div id="pad" class="off" aria-hidden="true">
+<div class="k" id="bU"><svg viewBox="0 0 10 10"><path d="M5 1l4 7H1z"/></svg></div>
+<div class="k" id="bL"><svg viewBox="0 0 10 10"><path d="M1 5l7-4v8z"/></svg></div>
+<div class="k" id="bR"><svg viewBox="0 0 10 10"><path d="M9 5L2 1v8z"/></svg></div>
+<div class="k" id="bD"><svg viewBox="0 0 10 10"><path d="M5 9l4-7H1z"/></svg></div>
+<div class="k" id="bP"><svg viewBox="0 0 24 24"><path d="M7 19a5 5 0 0 1-.6-9.96A6.5 6.5 0 0 1 18.8 9.1 5 5 0 0 1 18 19z"/></svg></div>
+<div class="k" id="bJ"><svg viewBox="0 0 10 10"><path d="M5 .6l4.2 4.6H6.6v4H3.4v-4H.8z"/></svg></div>
+</div>
+<button id="pauseBtn" aria-label="Pause" hidden><i></i></button>
+<div id="title">
+<button class="main" id="tPlay">Play</button>
+<div class="row"><button class="snd">Sound: on</button><button id="tCode">Use a code</button><button id="tNew" hidden>Start over</button></div>
+<div id="tSure" hidden><p>Start over and lose your progress?</p><div class="row"><button id="tYes">Start over</button><button id="tNo">Keep it</button></div></div>
+</div>
+<div class="card" id="pause" role="dialog" aria-label="Paused" hidden>
+<h2 id="pTitle">Paused</h2>
+<div class="row"><button class="main" id="pGo">Carry on</button></div>
+<div class="row"><button id="pRe">Restart level</button><button id="pMap">Leave to map</button><button class="snd">Sound: on</button><button id="pTitleBtn">Title</button></div>
+<p>Progress code: <span class="code" id="pCode"></span><br><span id="pSave"></span></p>
+<p id="pKeys">Keyboard: arrows to move, space to jump, X to puff.</p>
+</div>
+<div class="card" id="win" role="dialog" aria-label="Level finished" hidden>
+<h2 id="wTitle"></h2><div id="wName"></div><div id="wRows"></div><div class="row"><button class="main" id="wGo">Back to the map</button></div>
+</div>
+<div class="card" id="code" role="dialog" aria-label="Use a progress code" hidden>
+<h2>Carry on from a code</h2><p>The code is on the pause screen of your other copy.</p>
+<input id="cIn" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Progress code" placeholder="XXXX-XXXX">
+<p id="cMsg" role="status"></p>
+<div class="row"><button class="main" id="cGo">Use it</button><button id="cBack">Back</button></div>
+</div>
+<script>
+{
+'use strict';
+/*CODE*/
+}
+</script>
+</body>
+</html>

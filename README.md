@@ -43,10 +43,10 @@ node tools/build-phone-app.js
 
 ## Test
 
-Build first, then:
+Build first, then run these from inside `tools/`:
 
 ```
-node tools/playall.js
-node tools/finishtest.js
-node tools/uitest.js
+node playall.js
+node finishtest.js
+node uitest.js
 ```

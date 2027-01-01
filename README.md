@@ -43,9 +43,10 @@ node tools/build-phone-app.js
 
 ## Test
 
-Build first, then run these from inside `tools/`:
+Build first, then run these from inside `tools/`. Some of them save pictures in `/tmp/shots`.
 
 ```
+mkdir -p /tmp/shots
 node playall.js
 node finishtest.js
 node uitest.js

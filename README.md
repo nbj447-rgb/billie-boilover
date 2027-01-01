@@ -28,6 +28,7 @@ Progress is saved on the device. To move it to another copy, use the code on the
 - `src/`: the game's source
 - `Billie Boilover.html`: the finished game, built from `src/`
 - `phone-app/`: the same game set up for a phone's Home Screen and offline play. It has to be served from an https address, and its offline mode has only been tested in simulation.
+- `docs/`: a copy of `phone-app/`, which GitHub Pages serves as the game's web page
 - `tools/`: the phone app builder and the tests
 
 ## Rebuild
@@ -37,6 +38,7 @@ With Node.js installed, run these in this folder:
 ```
 node build.js
 node tools/build-phone-app.js
+cp -r phone-app/. docs/
 ```
 
 `build.js` needs nothing else. The phone app builder and most of the tests need the `@napi-rs/canvas` package, and the scripts look for it in `/opt/node-tools/node_modules/`. If yours is somewhere else, change that path in `tools/build-phone-app.js`, `tools/stage.js` and `tools/sheet.js`.
